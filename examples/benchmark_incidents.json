@@ -1,0 +1,187 @@
+{
+  "name": "benchmark_incidents",
+  "description": "Benchmarkowa baza pamięci incydentów produkcyjnych (30 cech, 14 pojęć) z niejednoznacznymi i szumowymi zapytaniami.",
+  "config": {
+    "n_max": 35,
+    "world_n_max": 24,
+    "alpha": 4.0,
+    "theta": 1.2,
+    "gate_radius": 0.75,
+    "port_radius": 1.20,
+    "min_dice": 0.40,
+    "budget_cap": 0.45,
+    "local_budget_cap": 0.70,
+    "top_k": 3
+  },
+  "groups": {
+    "compute": [
+      "cpu_spike",
+      "oom_killed",
+      "gc_pause",
+      "thread_pool_full",
+      "pod_crashloop",
+      "slow_response"
+    ],
+    "network": [
+      "timeout_504",
+      "dns_fail",
+      "tls_handshake_err",
+      "packet_loss",
+      "conn_reset",
+      "bad_gateway_502"
+    ],
+    "database": [
+      "db_lock_wait",
+      "pool_exhausted",
+      "slow_query",
+      "replication_lag",
+      "disk_full",
+      "deadlock_err"
+    ],
+    "auth": [
+      "token_expired",
+      "unauthorized_401",
+      "forbidden_403",
+      "clock_skew",
+      "jwks_fetch_fail",
+      "rate_limited_429"
+    ],
+    "storage": [
+      "io_wait",
+      "read_only_fs",
+      "stale_cache",
+      "cache_miss_spike",
+      "s3_throttle_503",
+      "corrupt_wal"
+    ]
+  },
+  "concepts": [
+    {
+      "name": "memory_leak",
+      "description": "Wyciek pamięci aplikacji: narastające pauzy GC, OOMKilled i restarty podów.",
+      "features": ["oom_killed", "gc_pause", "pod_crashloop", "slow_response", "cpu_spike"]
+    },
+    {
+      "name": "thread_starvation",
+      "description": "Wyczerpanie puli wątków: skok CPU, pełna pula, wolne odpowiedzi i 504.",
+      "features": ["cpu_spike", "thread_pool_full", "slow_response", "timeout_504"]
+    },
+    {
+      "name": "db_connection_exhaustion",
+      "description": "Wyczerpana pula połączeń do DB: czekanie na połączenie, 504 i pełne wątki.",
+      "features": ["pool_exhausted", "thread_pool_full", "timeout_504", "slow_response"]
+    },
+    {
+      "name": "db_deadlock_storm",
+      "description": "Fala zakleszczeń w bazie: błędy deadlock, oczekiwanie na blokady i wolne zapytania.",
+      "features": ["deadlock_err", "db_lock_wait", "slow_query", "slow_response"]
+    },
+    {
+      "name": "replica_lag_read_stale",
+      "description": "Opóźnienie repliki odczytowej: lag replikacji, nieświeże dane i wolne zapytania.",
+      "features": ["replication_lag", "slow_query", "stale_cache", "io_wait"]
+    },
+    {
+      "name": "disk_exhaustion_wal",
+      "description": "Brak miejsca na dysku bazy: pełny dysk, system plików read-only, uszkodzony WAL.",
+      "features": ["disk_full", "read_only_fs", "corrupt_wal", "io_wait", "pod_crashloop"]
+    },
+    {
+      "name": "cache_stampede",
+      "description": "Lawina zapytań po wygaśnięciu cache: skok cache miss, obciążenie DB i CPU.",
+      "features": ["cache_miss_spike", "slow_query", "cpu_spike", "slow_response", "pool_exhausted"]
+    },
+    {
+      "name": "dns_outage",
+      "description": "Awaria rozwiązywania nazw: błędy DNS, 502 i zerwane połączenia.",
+      "features": ["dns_fail", "bad_gateway_502", "conn_reset", "jwks_fetch_fail"]
+    },
+    {
+      "name": "tls_cert_problem",
+      "description": "Problem certyfikatu lub czasu TLS: błędy handshake, 502, rozjazd zegara.",
+      "features": ["tls_handshake_err", "bad_gateway_502", "clock_skew", "conn_reset"]
+    },
+    {
+      "name": "network_congestion",
+      "description": "Przeciążenie lub utrata pakietów w sieci: packet loss, resety i 504.",
+      "features": ["packet_loss", "conn_reset", "timeout_504", "slow_response"]
+    },
+    {
+      "name": "jwt_clock_drift",
+      "description": "Rozjazd zegarów przy weryfikacji JWT: 401 mimo świeżych tokenów i błąd czasu.",
+      "features": ["unauthorized_401", "token_expired", "clock_skew"]
+    },
+    {
+      "name": "jwks_rotation_fail",
+      "description": "Nieudane pobranie kluczy JWKS: 401, błąd pobrania JWKS i 403.",
+      "features": ["unauthorized_401", "jwks_fetch_fail", "forbidden_403", "dns_fail"]
+    },
+    {
+      "name": "api_abuse_throttle",
+      "description": "Przekroczenie limitów zapytań: 429 oraz throttling backendu obiektowego.",
+      "features": ["rate_limited_429", "s3_throttle_503", "forbidden_403", "slow_response"]
+    },
+    {
+      "name": "storage_io_bottleneck",
+      "description": "Wąskie gardło dyskowe I/O: wysoki iowait, throttling S3 i wolne zapytania.",
+      "features": ["io_wait", "s3_throttle_503", "slow_query", "timeout_504"]
+    }
+  ],
+  "queries": [
+    {
+      "label": "Pauzy GC i OOM",
+      "features": ["oom_killed", "gc_pause", "slow_response"],
+      "expect": "memory_leak"
+    },
+    {
+      "label": "Pula połączeń vs wątki",
+      "features": ["pool_exhausted", "timeout_504", "thread_pool_full"],
+      "expect": "db_connection_exhaustion"
+    },
+    {
+      "label": "Zakleszczenia SQL",
+      "features": ["deadlock_err", "db_lock_wait"],
+      "expect": "db_deadlock_storm"
+    },
+    {
+      "label": "Pełny dysk i WAL",
+      "features": ["disk_full", "read_only_fs", "io_wait"],
+      "expect": "disk_exhaustion_wal"
+    },
+    {
+      "label": "Stampede na cache",
+      "features": ["cache_miss_spike", "pool_exhausted", "cpu_spike"],
+      "expect": "cache_stampede"
+    },
+    {
+      "label": "Błędy 401 z zegarem",
+      "features": ["unauthorized_401", "clock_skew"],
+      "expect": "jwt_clock_drift"
+    },
+    {
+      "label": "Rotacja kluczy JWKS",
+      "features": ["unauthorized_401", "jwks_fetch_fail"],
+      "expect": "jwks_rotation_fail"
+    },
+    {
+      "label": "Utrata pakietów sieciowych",
+      "features": ["packet_loss", "conn_reset", "timeout_504"],
+      "expect": "network_congestion"
+    },
+    {
+      "label": "Miękkie wagi (niepewny sygnał)",
+      "features": {"tls_handshake_err": 1.0, "bad_gateway_502": 0.9, "clock_skew": 0.4},
+      "expect": "tls_cert_problem"
+    },
+    {
+      "label": "Szum międzyodległych domen (brama powinna odrzucić)",
+      "features": ["oom_killed", "token_expired", "corrupt_wal"],
+      "expect_gate": false
+    },
+    {
+      "label": "Szum bez związku domenowego",
+      "features": ["rate_limited_429", "dns_fail", "disk_full"],
+      "expect_gate": false
+    }
+  ]
+}

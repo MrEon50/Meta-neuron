@@ -1,0 +1,235 @@
+{
+  "name": "topics",
+  "description": "Przykładowa baza tematów technicznych i słów kluczowych. Dane są ilustracyjne; służą do porównania jakości wyjaśnień z bazą diagnostics.",
+  "config": {
+    "alpha": 4.0,
+    "theta": 1.2,
+    "gate_radius": 2.6,
+    "budget_cap": 0.3,
+    "top_k": 3
+  },
+  "groups": {
+    "frontend": [
+      "react",
+      "javascript",
+      "typescript",
+      "css",
+      "html",
+      "accessibility"
+    ],
+    "backend": [
+      "api",
+      "python",
+      "database",
+      "authentication",
+      "cache",
+      "async",
+      "performance",
+      "testing"
+    ],
+    "data": [
+      "sql",
+      "data",
+      "monitoring"
+    ],
+    "infra": [
+      "docker",
+      "kubernetes",
+      "cloud",
+      "deployment",
+      "security"
+    ]
+  },
+  "concepts": [
+    {
+      "name": "frontend_react",
+      "description": "Frontend oparty na React: komponenty, TypeScript, CSS, HTML.",
+      "features": [
+        "react",
+        "javascript",
+        "typescript",
+        "css",
+        "html"
+      ]
+    },
+    {
+      "name": "frontend_a11y",
+      "description": "Dostępność frontendu: semantyka HTML, kontrast CSS, ARIA, obsługa klawiatury.",
+      "features": [
+        "accessibility",
+        "html",
+        "css",
+        "javascript"
+      ]
+    },
+    {
+      "name": "backend_api",
+      "description": "Backend API: REST, baza danych, uwierzytelnianie, cache.",
+      "features": [
+        "api",
+        "python",
+        "database",
+        "authentication",
+        "cache"
+      ]
+    },
+    {
+      "name": "backend_async",
+      "description": "Asynchroniczny backend: async/await, wydajność, cache, API.",
+      "features": [
+        "async",
+        "python",
+        "performance",
+        "cache",
+        "api"
+      ]
+    },
+    {
+      "name": "databases",
+      "description": "Bazy danych: SQL, indeksy, transakcje, wydajność.",
+      "features": [
+        "database",
+        "sql",
+        "performance",
+        "data"
+      ]
+    },
+    {
+      "name": "devops",
+      "description": "DevOps: Docker, Kubernetes, chmura, wdrożenia, monitoring.",
+      "features": [
+        "docker",
+        "kubernetes",
+        "cloud",
+        "deployment",
+        "monitoring"
+      ]
+    },
+    {
+      "name": "security",
+      "description": "Bezpieczeństwo: uwierzytelnianie, API, chmura, sekrety.",
+      "features": [
+        "security",
+        "authentication",
+        "api",
+        "cloud"
+      ]
+    },
+    {
+      "name": "testing",
+      "description": "Testowanie: testy jednostkowe, Python, JavaScript, API, wydajność.",
+      "features": [
+        "testing",
+        "javascript",
+        "python",
+        "api",
+        "performance"
+      ]
+    },
+    {
+      "name": "data_engineering",
+      "description": "Inżynieria danych: SQL, Python, chmura, wydajność, pipeline.",
+      "features": [
+        "data",
+        "sql",
+        "python",
+        "cloud",
+        "performance"
+      ]
+    },
+    {
+      "name": "cloud_architecture",
+      "description": "Architektura chmurowa: Kubernetes, wdrożenia, monitoring, bezpieczeństwo.",
+      "features": [
+        "cloud",
+        "kubernetes",
+        "deployment",
+        "monitoring",
+        "security"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "label": "React i stylowanie",
+      "features": [
+        "react",
+        "css",
+        "html"
+      ],
+      "expect": "frontend_react"
+    },
+    {
+      "label": "Dostępność interfejsu",
+      "features": [
+        "accessibility",
+        "html",
+        "css"
+      ],
+      "expect": "frontend_a11y"
+    },
+    {
+      "label": "Kontenery i wdrożenie",
+      "features": [
+        "docker",
+        "kubernetes",
+        "deployment"
+      ],
+      "expect": "devops"
+    },
+    {
+      "label": "SQL i wydajność",
+      "features": [
+        "sql",
+        "database",
+        "performance"
+      ],
+      "expect": "databases"
+    },
+    {
+      "label": "Bezpieczeństwo API",
+      "features": [
+        "authentication",
+        "api",
+        "security"
+      ],
+      "expect": "security"
+    },
+    {
+      "label": "Asynchroniczny backend",
+      "features": [
+        "async",
+        "performance",
+        "cache"
+      ],
+      "expect": "backend_async"
+    },
+    {
+      "label": "Dane w chmurze",
+      "features": [
+        "data",
+        "sql",
+        "cloud"
+      ],
+      "expect": "data_engineering"
+    },
+    {
+      "label": "Monitoring chmury",
+      "features": [
+        "monitoring",
+        "cloud",
+        "security"
+      ],
+      "expect": "cloud_architecture"
+    },
+    {
+      "label": "Testy API",
+      "features": [
+        "testing",
+        "python",
+        "api"
+      ],
+      "expect": "testing"
+    }
+  ]
+}

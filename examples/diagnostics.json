@@ -1,0 +1,183 @@
+{
+  "name": "diagnostics",
+  "description": "Przykładowa baza objawów i przyczyn dla demonstracji Concept Memory. Dane są ilustracyjne, nie diagnostyczne.",
+  "config": {
+    "alpha": 4.0,
+    "theta": 1.2,
+    "gate_radius": 2.6,
+    "budget_cap": 0.3,
+    "top_k": 3
+  },
+  "groups": {
+    "power": [
+      "no_power",
+      "no_display",
+      "boot_loop",
+      "error_light"
+    ],
+    "paper": [
+      "paper_jam",
+      "double_feed",
+      "wrinkled_paper",
+      "roller_noise",
+      "not_printing"
+    ],
+    "imaging": [
+      "faded_print",
+      "streaks",
+      "toner_low",
+      "color_missing",
+      "overheat",
+      "fuser_noise"
+    ],
+    "network": [
+      "offline",
+      "wifi_drop",
+      "usb_not_detected",
+      "ip_conflict",
+      "driver_error",
+      "slow_print",
+      "scan_fail"
+    ]
+  },
+  "concepts": [
+    {
+      "name": "power_supply",
+      "description": "Zasilacz lub sekcja startowa: brak zasilania, brak obrazu, pętla bootowania.",
+      "features": [
+        "no_power",
+        "no_display",
+        "boot_loop",
+        "error_light"
+      ]
+    },
+    {
+      "name": "paper_feed",
+      "description": "Podawanie papieru: zacięcia, podwójne pobieranie, zagniecenia, hałas rolki.",
+      "features": [
+        "paper_jam",
+        "double_feed",
+        "wrinkled_paper",
+        "roller_noise",
+        "not_printing"
+      ]
+    },
+    {
+      "name": "fuser_unit",
+      "description": "Zespół utrwalania: blady druk, smugi, przegrzewanie, hałas.",
+      "features": [
+        "faded_print",
+        "streaks",
+        "overheat",
+        "fuser_noise",
+        "wrinkled_paper"
+      ]
+    },
+    {
+      "name": "toner_cartridge",
+      "description": "Wkład toneru: blady druk, smugi, niski poziom, brak koloru.",
+      "features": [
+        "faded_print",
+        "streaks",
+        "toner_low",
+        "color_missing"
+      ]
+    },
+    {
+      "name": "network_config",
+      "description": "Konfiguracja sieci: offline, zrywanie Wi-Fi, konflikt IP, wolny druk.",
+      "features": [
+        "offline",
+        "wifi_drop",
+        "ip_conflict",
+        "slow_print"
+      ]
+    },
+    {
+      "name": "usb_cable",
+      "description": "Kabel USB: brak wykrywania, błąd sterownika, brak druku.",
+      "features": [
+        "usb_not_detected",
+        "driver_error",
+        "not_printing"
+      ]
+    },
+    {
+      "name": "driver_issue",
+      "description": "Sterownik: błąd, brak druku, brak skanowania, wolny druk.",
+      "features": [
+        "driver_error",
+        "not_printing",
+        "scan_fail",
+        "slow_print"
+      ]
+    },
+    {
+      "name": "scan_module",
+      "description": "Moduł skanowania: błąd skanowania, smugi, brak koloru.",
+      "features": [
+        "scan_fail",
+        "streaks",
+        "color_missing"
+      ]
+    },
+    {
+      "name": "cooling_fan",
+      "description": "Wentylator i chłodzenie: przegrzewanie, hałas, kontrolka błędu.",
+      "features": [
+        "overheat",
+        "fuser_noise",
+        "error_light"
+      ]
+    },
+    {
+      "name": "mainboard",
+      "description": "Płyta główna: pętla bootowania, kontrolka błędu, brak obrazu, USB, sterownik.",
+      "features": [
+        "boot_loop",
+        "error_light",
+        "no_display",
+        "usb_not_detected",
+        "driver_error"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "label": "Ścieżka papieru",
+      "features": [
+        "paper_jam",
+        "roller_noise",
+        "wrinkled_paper"
+      ],
+      "expect": "paper_feed"
+    },
+    {
+      "label": "Łączność",
+      "features": [
+        "offline",
+        "wifi_drop",
+        "slow_print"
+      ],
+      "expect": "network_config"
+    },
+    {
+      "label": "Jakość druku",
+      "features": [
+        "faded_print",
+        "streaks",
+        "toner_low"
+      ],
+      "expect": "toner_cartridge"
+    },
+    {
+      "label": "Interfejs USB",
+      "features": [
+        "not_printing",
+        "driver_error",
+        "usb_not_detected"
+      ],
+      "expect": "usb_cable"
+    }
+  ]
+}
